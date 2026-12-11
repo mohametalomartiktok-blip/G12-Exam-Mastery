@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>G12++ Exam Mastery</title>
+  <script src="https://tailwindcss.com"></script>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background-color: #F3F5F9; color: #1E293B; }
+    .rtl-text { direction: rtl; }
+    .card-shadow { box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05); }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <div id="app"></div>
+  <script src="questions.js"></script>
+  <script>
+    (function() {
+      var sl = String.fromCharCode(47);
+      var s = document.createElement('script');
+      s.src = 'https:' + sl + sl + 'unpkg.com' + sl + '@supabase' + sl + 'supabase-js@2' + sl + 'dist' + sl + 'umd' + sl + 'supabase.js';
+      s.onload = function() {
+        var appScript = document.createElement('script');
+        appScript.src = 'app.js';
+        document.body.appendChild(appScript);
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
+</body>
+</html>
