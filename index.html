@@ -220,34 +220,7 @@ const AVATARS={
   'Shaimaa Al Salama':{c:'#4A4238',hair:'#2C1E16',style:'straight',collar:'bow',acc:'#6E7F68'},
   'Hanin Sulaiman':{c:'#3B4D6B',hair:'#4A3525',style:'long',collar:'shirt',acc:'#B5827A'}
 };
-function Cartoon({name,size=64}){
-  const a=AVATARS[name]||{c:'#3B281E',hair:'#231812',style:'short',collar:'shirt',acc:'#6E7F68'};
-  const longHair=a.style==='long'||a.style==='wavy'||a.style==='straight'||a.style==='bob';
-  return h('svg',{width:size,height:size,viewBox:'0 0 100 100',style:{borderRadius:'50%',background:'#EFE5D1',border:'2px solid rgba(59,40,30,0.45)',flexShrink:0}},
-    longHair&&h('path',{d:a.style==='bob'?'M20 42 C20 14,80 14,80 42 L83 72 L17 72 Z':'M20 42 C20 14,80 14,80 42 L85 95 L15 95 Z',fill:a.hair}),
-    h('path',{d:'M16 96 C20 72,80 72,84 96 Z',fill:a.c}),
-    h('path',{d:'M43 60 L57 60 L57 74 L43 74 Z',fill:'#E4BFA0'}),
-    a.collar==='shirt'&&h('path',{d:'M40 72 L50 82 L60 72 L64 78 L50 88 L36 78 Z',fill:'#FBF7EE'}),
-    a.collar==='tie'&&h('g',null,h('path',{d:'M40 72 L50 82 L60 72 L64 78 L50 88 L36 78 Z',fill:'#FBF7EE'}),h('path',{d:'M48 80 L52 80 L54 96 L46 96 Z',fill:a.acc})),
-    a.collar==='bow'&&h('g',null,h('path',{d:'M41 78 L50 82 L41 86 Z',fill:a.acc}),h('path',{d:'M59 78 L50 82 L59 86 Z',fill:a.acc}),h('circle',{cx:50,cy:82,r:2.5,fill:'#FBF7EE'})),
-    a.collar==='blazer'&&h('path',{d:'M36 74 L50 94 L64 74 L60 72 L50 86 L40 72 Z',fill:'#FBF7EE'}),
-    a.collar==='sweater'&&h('path',{d:'M38 73 Q50 83 62 73',stroke:'#FBF7EE',strokeWidth:3,fill:'none'}),
-    a.collar==='vest'&&h('path',{d:'M42 74 L50 90 L58 74',stroke:'#FBF7EE',strokeWidth:2.5,fill:'none'}),
-    h('ellipse',{cx:50,cy:45,rx:22,ry:26,fill:'#F1CFB2'}),
-    h('circle',{cx:28,cy:47,r:3.5,fill:'#E4BFA0'}),
-    h('circle',{cx:72,cy:47,r:3.5,fill:'#E4BFA0'}),
-    !longHair&&h('path',{d:a.style==='messy'?'M26 38 C24 14,76 14,74 38 C68 24,54 22,48 28 C40 20,30 26,26 38 Z':'M27 38 C27 16,73 16,73 38 C65 25,35 25,27 38 Z',fill:a.hair}),
-    longHair&&h('path',{d:'M27 38 C27 17,73 17,73 38 C62 24,38 24,27 38 Z',fill:a.hair}),
-    h('path',{d:'M35 37 Q41 34 46 37',stroke:a.hair,strokeWidth:2.2,fill:'none',strokeLinecap:'round'}),
-    h('path',{d:'M54 37 Q59 34 65 37',stroke:a.hair,strokeWidth:2.2,fill:'none',strokeLinecap:'round'}),
-    h('circle',{cx:41,cy:44,r:3.2,fill:'#231812'}),
-    h('circle',{cx:59,cy:44,r:3.2,fill:'#231812'}),
-    h('circle',{cx:42.2,cy:42.8,r:1.1,fill:'#FFF'}),
-    h('circle',{cx:60.2,cy:42.8,r:1.1,fill:'#FFF'}),
-    h('path',{d:'M50 46 L48 53 L52 53',stroke:'#C99B78',strokeWidth:1.8,fill:'none',strokeLinecap:'round'}),
-    h('path',{d:'M42 58 Q50 64 58 58',stroke:'#9E4B4B',strokeWidth:2.4,fill:'none',strokeLinecap:'round'})
-  );
-}
+
 </script>
 <script src="questions.js"></script>
 <script src="app.js"></script>
