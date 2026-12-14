@@ -187,41 +187,7 @@
 </head>
 <body>
 <div id="root"></div>
-<script>
-const {useState,useEffect,useRef,useCallback}=React,h=htm.bind(React.createElement);
-/* ===== SETTINGS ===== */
-const SUPABASE_URL='https://hzerfhumetumqlacgwsg.supabase.co',SUPABASE_KEY='sb_publishable_Hg3hOAmYXazly9QOHEO4Dg_F2p4gHgo';
-const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-const UNLOCK=location.hash==='#demo'?5:150,EXAM_MIN=10,WEAK=65,GOAL=85,AI_LIMIT=10;
-const T=r=>'<table class="border-collapse">'+r.map((a,i)=>'<tr>'+a.map(c=>`<${i?'td':'th'} class="border border-slate-300 px-3 py-1">${c}</${i?'td':'th'}>`).join('')+'</tr>').join('')+'</table>';
-const SUBS=[
-  {id:'sci',name:'Science',rtl:0,bg:'#2E5A44',parts:[{id:1,t:'Part 1: Physics'},{id:2,t:'Part 2: Chemistry'},{id:3,t:'Part 3: Biology'}]},
-  {id:'ar',name:'اللغة العربية',rtl:1,bg:'#6E3B3B',parts:[{id:1,t:'القسم الأول: النصوص'},{id:2,t:'القسم الثاني: النحو'}]},
-  {id:'en',name:'English',rtl:0,bg:'#3B4D6B',parts:[{id:1,t:'Part 1: Listening'},{id:2,t:'Part 2: Reading'},{id:3,t:'Part 3: Writing'}]},
-  {id:'lss',name:'Life Success Skills',rtl:0,bg:'#5A466B',parts:[{id:1,t:'Part 1: Foundations'},{id:2,t:'Part 2: Applications'}]},
-  {id:'math',name:'Mathematics',rtl:0,bg:'#4A4238',parts:[{id:1,t:'Part 1: Algebra'},{id:2,t:'Part 2: Calculus'}]},
-];
-const ALL_MARKS=[
-  {id:'sci_1',l:'Science P1',s:'sci'},{id:'sci_2',l:'Science P2',s:'sci'},{id:'sci_3',l:'Science P3',s:'sci'},
-  {id:'ar_1',l:'Arabic P1',s:'ar'},{id:'ar_2',l:'Arabic P2',s:'ar'},
-  {id:'en_1',l:'English P1',s:'en'},{id:'en_2',l:'English P2',s:'en'},{id:'en_3',l:'English P3',s:'en'},
-  {id:'lss_1',l:'LSS P1',s:'lss'},{id:'lss_2',l:'LSS P2',s:'lss'},
-  {id:'math_1',l:'Math P1',s:'math'},{id:'math_2',l:'Math P2',s:'math'}
-];
-const subOf=id=>SUBS.find(s=>s.id===id)||SUBS[0];
-const letterOf=p=>p==null?'—':p>=100?'A+':p>=95?'A':p>=89?'B+':p>=80?'B':p>=70?'C':p>=60?'F+':'F';
-const AVATARS={
-  'Mohammad Rida':{c:'#3B281E',hair:'#231812',style:'short',collar:'shirt',acc:'#6E7F68'},
-  'Mariam Zneika':{c:'#6E3B3B',hair:'#3B281E',style:'long',collar:'bow',acc:'#B5827A'},
-  'Ahmad Othman':{c:'#3B4D6B',hair:'#2C1E16',style:'neat',collar:'tie',acc:'#6E7F68'},
-  'Marwa Alkhodur':{c:'#5A466B',hair:'#4A3525',style:'wavy',collar:'blazer',acc:'#B5827A'},
-  'Mohammad Sulaiman':{c:'#2E5A44',hair:'#1E1510',style:'messy',collar:'sweater',acc:'#6E7F68'},
-  'Hiba Hussien':{c:'#6E3B3B',hair:'#3B281E',style:'bob',collar:'vest',acc:'#B5827A'},
-  'Shaimaa Al Salama':{c:'#4A4238',hair:'#2C1E16',style:'straight',collar:'bow',acc:'#6E7F68'},
-  'Hanin Sulaiman':{c:'#3B4D6B',hair:'#4A3525',style:'long',collar:'shirt',acc:'#B5827A'}
-};
 
-</script>
 <script src="questions.js"></script>
 <script src="app.js"></script>
 </body>
