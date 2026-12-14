@@ -96,7 +96,7 @@ const rankB=b=>{const R=b.map(x=>({...x,pf:x.attempts?100*x.correct/x.attempts:n
 const QALL=()=>SUBJ.flatMap(s=>[...s.parts.flatMap(p=>p.q),...s.hard].map(q=>({...q,sid:s.id})));
 const lsGet=(k,d)=>{try{const v=localStorage.getItem('g12_'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},lsSet=(k,v)=>{try{localStorage.setItem('g12_'+k,JSON.stringify(v))}catch(e){}},lsDel=k=>{try{localStorage.removeItem('g12_'+k)}catch(e){}};
 const PZ={key:(u,s,p)=>'pause_'+u+'_'+s+'_'+p,get:(u,s,p)=>lsGet(PZ.key(u,s,p),null),set:(u,s,p,v)=>lsSet(PZ.key(u,s,p),v),del:(u,s,p)=>lsDel(PZ.key(u,s,p)),any:(u,s)=>{try{return Object.keys(localStorage).some(k=>k.startsWith('g12_pause_'+u+'_'+s+'_'))}catch(e){return false}}};
-const FXV=['ring','ripple','crosshair','burst','particles'],FX={dur:400,size:100},MAG={strength:.5,range:120,onlyOnHover:false};let fxV=lsGet('fx','ripple'),mx=-9999,my=-9999,mf=0;
+const FXV=['ring','ripple','crosshair','burst','particles'],FX={dur:400,size:100},MAG={strength:.12,range:55,onlyOnHover:true};let fxV=lsGet('fx','ripple'),mx=-9999,my=-9999,mf=0;
 const RM=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 function clickFx(e){if(RM())return;const x=e.clientX,y=e.clientY,S=FX.size,D=FX.dur,C='#3E2723',mk=st=>{const d=document.createElement('div');d.className='fx';d.style.cssText='position:fixed;left:'+x+'px;top:'+y+'px;pointer-events:none;z-index:9999;'+st;document.body.appendChild(d);return d},go=(d,kf,eo)=>{const a=d.animate(kf,{duration:D,easing:eo||'ease-out',fill:'forwards'});a.onfinish=()=>d.remove()};
  if(fxV==='ring'){go(mk('width:'+S+'px;height:'+S+'px;margin:-'+S/2+'px 0 0 -'+S/2+'px;border:2px solid '+C+';border-radius:50%'),[{transform:'scale(0)',opacity:.9},{transform:'scale(1)',opacity:0}])}
