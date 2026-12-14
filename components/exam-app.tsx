@@ -1,4 +1,4 @@
- 'use client'
+'use client'
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react'
 import { cn } from '@/lib/utils'
@@ -139,8 +139,7 @@ export function ExamApp() {
       mounted = false
     }
   }, [])
-
- const navigate = (v: View) => {
+  const navigate = (v: View) => {
     if (profile?.role === 'student' && (v === 'coordinator' || v === 'director')) {
       setView('dashboard')
       return
@@ -265,6 +264,7 @@ export function ExamApp() {
     <div className="desk-surface flex min-h-dvh">
       <Sidebar
         view={view}
+        profile={profile}
         onNavigate={navigate}
         onOpenChat={() => setChatOpen(true)}
         className="sticky top-0 hidden h-dvh lg:flex"
@@ -280,6 +280,7 @@ export function ExamApp() {
       />
       <Sidebar
         view={view}
+        profile={profile}
         onNavigate={navigate}
         onOpenChat={() => {
           setNavOpen(false)
