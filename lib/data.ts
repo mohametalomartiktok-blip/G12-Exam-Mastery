@@ -305,11 +305,11 @@ export function questionsFor(subject: SubjectId, part?: string) {
 export type SubjectStats = { completed: number; correct: number }
 
 export const INITIAL_STATS: Record<SubjectId, SubjectStats> = {
-  science: { completed: 112, correct: 96 },
-  arabic: { completed: 64, correct: 49 },
-  english: { completed: 150, correct: 139 },
-  lss: { completed: 38, correct: 34 },
-  math: { completed: 96, correct: 71 },
+  science: { completed: 0, correct: 0 },
+  arabic: { completed: 0, correct: 0 },
+  english: { completed: 0, correct: 0 },
+  lss: { completed: 0, correct: 0 },
+  math: { completed: 0, correct: 0 },
 }
 
 export type Student = {
@@ -342,122 +342,10 @@ const m = (a: number[], b: number[], c: number[], d: number[], e: number[]) => (
   math: { p1: e[0], p2: e[1] },
 })
 
-export const STUDENTS: Student[] = [
-  {
-    id: 's1',
-    name: 'Mohammad Rida',
-    role: 'Student',
-    studentNo: 'G12-0417',
-    section: '12-A',
-    score: 2410,
-    streak: 14,
-    portrait: { hair: '#D8CBB4', hairStyle: 'messy', outfit: '#B99C7E', collar: 'bow', accent: '#9A6B45' },
-    marks: m([92, 88, 95], [84, 90], [96, 93, 91], [97, 94], [89, 86]),
-  },
-  {
-    id: 's2',
-    name: 'Mariam Zneika',
-    role: 'Student',
-    studentNo: 'G12-0422',
-    section: '12-B',
-    score: 2655,
-    streak: 21,
-    portrait: { hair: '#7A4E36', hairStyle: 'long', outfit: '#A88A72', collar: 'tie', accent: '#6B3F2A' },
-    marks: m([98, 95, 97], [93, 96], [99, 97, 95], [100, 98], [94, 92]),
-  },
-  {
-    id: 's3',
-    name: 'Ahmad Othman',
-    role: 'Student',
-    studentNo: 'G12-0431',
-    section: '12-A',
-    score: 2198,
-    streak: 9,
-    portrait: { hair: '#1F1915', hairStyle: 'short', outfit: '#EFE5D6', collar: 'shirt', accent: '#C9B8A2', mole: true },
-    marks: m([85, 80, 88], [78, 82], [90, 87, 84], [92, 89], [91, 88]),
-  },
-  {
-    id: 's4',
-    name: 'Marwa Alkhodur',
-    role: 'Student',
-    studentNo: 'G12-0438',
-    section: '12-C',
-    score: 2342,
-    streak: 12,
-    portrait: { hair: '#17120F', hairStyle: 'straight', outfit: '#CDBFA9', collar: 'vest', accent: '#F4EFE6', wink: true },
-    marks: m([90, 86, 93], [94, 91], [88, 90, 86], [95, 93], [84, 80]),
-  },
-  {
-    id: 's5',
-    name: 'Mohammad Sulaiman',
-    role: 'Student',
-    studentNo: 'G12-0446',
-    section: '12-B',
-    score: 2087,
-    streak: 6,
-    portrait: { hair: '#3A2418', hairStyle: 'neat', outfit: '#F4EFE6', collar: 'sweater', accent: '#CDBFA9' },
-    marks: m([82, 79, 84], [75, 80], [86, 83, 81], [88, 85], [90, 87]),
-  },
-  {
-    id: 's6',
-    name: 'Hiba Hussien',
-    role: 'Student',
-    studentNo: 'G12-0451',
-    section: '12-C',
-    score: 2276,
-    streak: 11,
-    portrait: { hair: '#D9BC8C', hairStyle: 'wavy', outfit: '#8E6A50', collar: 'vest', accent: '#C9A77A' },
-    marks: m([88, 91, 90], [86, 88], [92, 89, 87], [91, 90], [83, 81]),
-  },
-  {
-    id: 's7',
-    name: 'Shaimaa Al Salama',
-    role: 'Student',
-    studentNo: 'G12-0459',
-    section: '12-A',
-    score: 2503,
-    streak: 17,
-    portrait: { hair: '#3B2519', hairStyle: 'bob', outfit: '#9A6A45', collar: 'blazer', accent: '#6B5744' },
-    marks: m([95, 92, 94], [96, 94], [94, 92, 93], [96, 95], [92, 90]),
-  },
-  {
-    id: 's8',
-    name: 'Hanin Sulaiman',
-    role: 'Student',
-    studentNo: 'G12-0463',
-    section: '12-B',
-    score: 2154,
-    streak: 8,
-    portrait: { hair: '#B98A67', hairStyle: 'long', outfit: '#F4EFE6', collar: 'sweater', accent: '#7A5A44', wink: true },
-    marks: m([84, 86, 87], [88, 85], [87, 85, 83], [90, 88], [80, 78]),
-  },
-]
+export const INITIAL_MISTAKES: Mistake[] = []
 
-export const CURRENT_STUDENT_ID = 's7'
+export const CURRENT_STUDENT_ID = ''
 
-export type Mistake = {
-  id: string
-  questionId: string
-  chosen: number
-  date: string
-  note?: string
-}
-
-export const INITIAL_MISTAKES: Mistake[] = [
-  { id: 'mk1', questionId: 'mth-2', chosen: 0, date: 'Dec 11', note: 'Confused s(t) = 0 with v(t) = 0.' },
-  { id: 'mk2', questionId: 'arb-2', chosen: 0, date: 'Dec 10' },
-  { id: 'mk3', questionId: 'sci-2', chosen: 1, date: 'Dec 9', note: 'Forgot to divide by volume.' },
-  { id: 'mk4', questionId: 'mth-1', chosen: 3, date: 'Dec 8' },
-  { id: 'mk5', questionId: 'lss-1', chosen: 0, date: 'Dec 6', note: 'Used simple interest.' },
-]
-
-export const WEEKLY_ACCURACY: Record<SubjectId, number[]> = {
-  science: [68, 71, 74, 76, 79, 82, 84, 86],
-  arabic: [62, 64, 66, 70, 71, 73, 75, 77],
-  english: [80, 82, 85, 87, 88, 90, 92, 93],
-  lss: [74, 77, 80, 83, 85, 87, 88, 89],
-  math: [58, 61, 63, 66, 68, 70, 72, 74],
-}
 
 export const WEEK_LABELS = ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8']
 
