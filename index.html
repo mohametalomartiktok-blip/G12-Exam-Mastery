@@ -10,8 +10,133 @@
 <script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-<style>*:not(.fx){border-radius:0!important}.mag{transition:translate .35s cubic-bezier(.34,1.56,.64,1),background-color .15s,transform .15s!important}.fx-ok{background:radial-gradient(ellipse at 50% 35%,rgba(16,185,129,.28),transparent 70%);animation:gIn .8s ease forwards}.fx-no{background:radial-gradient(ellipse at 50% 35%,rgba(153,27,27,.30),transparent 70%);animation:cP 1.2s ease 2}@keyframes gIn{from{opacity:0}to{opacity:1}}@keyframes cP{0%,100%{opacity:.15}50%{opacity:1}}
-h1,h2,.font-serif{font-family:'Playfair Display',Georgia,serif}[dir=rtl],[dir=rtl] *{font-family:'Tajawal','Plus Jakarta Sans',sans-serif}:focus-visible{outline:3px solid #5C4636;outline-offset:2px}@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#FBF7EE;color:#2C1E16;margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}.pop{animation:pop .3s ease}@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}</style>
+<style>
+  :root {
+    --bg-cream: #F7F3EB;
+    --card-paper: #FFFDF9;
+    --latte-soft: #EFE8DA;
+    --espresso: #2C1E16;
+    --espresso-btn: #3B261D;
+    --gold-accent: #C8A96E;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    background: radial-gradient(circle at top right, #F2EBE0 0%, #F7F3EB 60%, #EDE4D5 100%) !important;
+    color: var(--espresso) !important;
+    margin: 0;
+  }
+
+  h1, h2, .font-serif {
+    font-family: 'Playfair Display', Georgia, serif !important;
+    letter-spacing: -0.01em;
+  }
+
+  [dir=rtl], [dir=rtl] * {
+    font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif !important;
+  }
+
+  /* إزالة الحدود القاسية واستبدالها ببطاقات ناعمة وظلال احترافية */
+  div, section, aside, header, main {
+    border-color: rgba(44, 30, 22, 0.12) !important;
+  }
+
+  /* تنعيم الزوايا للأزرار والمدخلات والبطاقات */
+  button, input, select, textarea {
+    border-radius: 12px !important;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .rounded-full {
+    border-radius: 9999px !important;
+  }
+
+  /* الأزرار الرئيسية بنمط الزجاج الدافئ والضغط الملموس */
+  .mag {
+    border-radius: 12px !important;
+    border: 1px solid rgba(44, 30, 22, 0.18) !important;
+    box-shadow: 0 4px 12px rgba(44, 30, 22, 0.08) !important;
+    transition: translate .35s cubic-bezier(.34,1.56,.64,1), background-color .15s, box-shadow .2s !important;
+  }
+  .mag:hover {
+    box-shadow: 0 8px 20px rgba(44, 30, 22, 0.15) !important;
+    transform: translateY(-1px);
+  }
+
+  /* تحويل بطاقات المواد الـ 5 إلى أغلفة كتب مجسمة (3D Book Covers) */
+  .grid > div:has(> div[style*="background"]) {
+    background: var(--card-paper) !important;
+    border-radius: 6px 16px 16px 6px !important;
+    border: 1px solid rgba(44, 30, 22, 0.14) !important;
+    border-left: 8px solid #2C1E16 !important;
+    box-shadow: 6px 10px 24px rgba(44, 30, 22, 0.10), inset 3px 0 6px rgba(255,255,255,0.4) !important;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+  }
+  .grid > div:has(> div[style*="background"]):hover {
+    transform: translateY(-4px);
+    box-shadow: 10px 16px 32px rgba(44, 30, 22, 0.16) !important;
+  }
+
+  /* تصميم شاشة الأسئلة ككتاب مفتوح بصفحتين وظل كعب الكتاب في المنتصف */
+  .grid.md\:grid-cols-2, .grid.lg\:grid-cols-2 {
+    background: var(--card-paper) !important;
+    border-radius: 18px !important;
+    border: 1px solid rgba(44, 30, 22, 0.16) !important;
+    box-shadow:
+      0 20px 50px rgba(44, 30, 22, 0.12),
+      0 1px 0 #EFE8DA,
+      0 5px 0 #FAF6EE,
+      0 6px 0 rgba(44, 30, 22, 0.12),
+      0 10px 0 #F5EFE4,
+      0 11px 0 rgba(44, 30, 22, 0.12) !important;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @media (min-width: 768px) {
+    .grid.md\:grid-cols-2 > div:first-child,
+    .grid.lg\:grid-cols-2 > div:first-child {
+      background: linear-gradient(to right, #FFFDF9 92%, #EFE7D8 100%) !important;
+      border-right: 1px solid rgba(44, 30, 22, 0.15) !important;
+      padding: 2rem !important;
+    }
+    .grid.md\:grid-cols-2 > div:nth-child(2),
+    .grid.lg\:grid-cols-2 > div:nth-child(2) {
+      background: linear-gradient(to left, #FFFDF9 94%, #F2EBDD 100%) !important;
+      padding: 2rem !important;
+    }
+  }
+
+  /* تحسين بطاقات الخيارات (A, B, C, D) داخل صفحة الكتاب */
+  button.w-full.text-left, button.w-full.text-right {
+    background: #FAF6EE !important;
+    border: 1px solid rgba(44, 30, 22, 0.16) !important;
+    border-radius: 12px !important;
+    padding: 14px 16px !important;
+    box-shadow: 0 2px 6px rgba(44, 30, 22, 0.04) !important;
+  }
+  button.w-full.text-left:hover, button.w-full.text-right:hover {
+    background: #F2E9D8 !important;
+    border-color: #3B261D !important;
+  }
+
+  /* تأثيرات الإجابة الصحيحة والخاطئة والحركة */
+  .fx-ok {
+    background: radial-gradient(ellipse at 50% 35%, rgba(16,185,129,.25), transparent 70%);
+    animation: gIn .8s ease forwards;
+  }
+  .fx-no {
+    background: radial-gradient(ellipse at 50% 35%, rgba(153,27,27,.25), transparent 70%);
+    animation: cP 1.2s ease 2;
+  }
+  @keyframes gIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes cP { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
+  :focus-visible { outline: 3px solid #5C4636; outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  .pop { animation: pop .3s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+</style>
 </head>
 <body>
 <div id="root"></div>
