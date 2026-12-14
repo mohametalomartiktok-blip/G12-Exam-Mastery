@@ -11,146 +11,88 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --leather-dark: #3B281E;
-    --leather-edge: #241710;
-    --paper-base: #F6EFE0;
-    --paper-card: #EFE5D1;
-    --paper-hover: #E7D9BE;
-    --ink-dark: #2C1E16;
-    --ink-muted: #6B5744;
-    --sage-ribbon: #7A8B74;
-    --rose-ribbon: #B5827A;
-  }
-
+  /* 1. الخلفية الدافئة والخطوط الأنيقة */
   body {
-    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-    background: radial-gradient(circle at center, #EAE1D0 0%, #DFD3BE 100%) !important;
-    color: var(--ink-dark) !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
+    background: #F4EFE6 !important;
+    color: #231812 !important;
     margin: 0;
   }
 
-  h1, h2, .font-serif {
+  h1, h2, h3, .font-serif {
     font-family: 'Playfair Display', Georgia, serif !important;
-    letter-spacing: 0.01em;
+    letter-spacing: -0.02em;
   }
 
   [dir=rtl], [dir=rtl] * {
-    font-family: 'Tajawal', 'Plus Jakarta Sans', sans-serif !important;
+    font-family: 'Tajawal', sans-serif !important;
   }
 
-  /* تنعيم الأزرار والبطاقات */
-  button, input, select, textarea {
-    border-radius: 6px !important;
-    transition: all 0.2s ease !important;
-  }
-  .rounded-full { border-radius: 9999px !important; }
-
-  /* الأزرار الجلدية الداكنة */
-  .mag {
-    border-radius: 6px !important;
-    border: 1px solid var(--leather-edge) !important;
-    box-shadow: 0 3px 8px rgba(36, 23, 16, 0.15), inset 0 1px 0 rgba(255,255,255,0.15) !important;
-    transition: translate .35s cubic-bezier(.34,1.56,.64,1), background-color .15s !important;
-  }
-
-  /* بطاقات المواد في لوحة التحكم ككتب مجسمة */
-  .grid > div:has(> div[style*="background"]) {
-    background: var(--paper-base) !important;
-    border-radius: 4px 12px 12px 4px !important;
-    border: 1px solid rgba(59, 40, 30, 0.25) !important;
-    border-left: 10px solid var(--leather-dark) !important;
-    box-shadow: 5px 8px 20px rgba(36, 23, 16, 0.14), inset 3px 0 6px rgba(255,255,255,0.5) !important;
-  }
-
-  /* =========================================================
-     تصميم شاشة الأسئلة ككتاب مفتوح (Field Journal Open Book)
-     ========================================================= */
-  main .grid:has(textarea) {
-    background: var(--paper-base) !important;
-    border: 10px solid var(--leather-dark) !important;
+  /* 2. تنعيم كل البطاقات والأزرار وإزالة المربعات القاسية */
+  div[class*="border"] {
+    border-color: rgba(44, 30, 22, 0.14) !important;
     border-radius: 14px !important;
+    box-shadow: 0 6px 20px rgba(44, 30, 22, 0.05) !important;
+  }
+
+  button {
+    border-radius: 10px !important;
+    transition: all 0.18s ease !important;
+  }
+
+  button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(44, 30, 22, 0.12) !important;
+  }
+
+  input, select, textarea {
+    border-radius: 10px !important;
+    border-color: rgba(44, 30, 22, 0.2) !important;
+    background-color: #FFFDF9 !important;
+  }
+
+  /* 3. تحويل شاشة الأسئلة (ذات العمودين) إلى كتاب مفتوح بإطار جلد وطبقات ورق */
+  div[class*="grid-cols-2"], div[class*="md:grid-cols-2"], div[class*="lg:grid-cols-2"] {
+    background: #FAF5EA !important;
+    border: 8px solid #3B281E !important;
+    border-radius: 16px !important;
     box-shadow:
-      0 25px 60px rgba(36, 23, 16, 0.32),
-      inset 0 0 40px rgba(139, 115, 85, 0.18),
-      /* طبقات الورق المتراكمة على الجانبين والأسفل */
-      -6px 0 0 -2px #EFE6D5,
-      -7px 0 0 -2px #8C7A65,
-      -11px 0 0 -4px #E6DAC3,
-      -12px 0 0 -4px #7A6855,
-      6px 0 0 -2px #EFE6D5,
-      7px 0 0 -2px #8C7A65,
-      11px 0 0 -4px #E6DAC3,
-      12px 0 0 -4px #7A6855 !important;
+      0 24px 50px rgba(35, 24, 18, 0.25),
+      -5px 0 0 -1px #EFE6D5,
+      -6px 0 0 -1px #8C7A65,
+      5px 0 0 -1px #EFE6D5,
+      6px 0 0 -1px #8C7A65 !important;
     position: relative;
-    overflow: visible !important;
-    margin-top: 10px;
   }
 
-  /* كعب الكتاب المظلل في المنتصف (Center Spine Crease) */
+  /* كعب الكتاب في المنتصف */
   @media (min-width: 768px) {
-    main .grid:has(textarea)::after {
-      content: "";
-      position: absolute;
-      top: -12px;
-      bottom: -12px;
-      left: 50%;
-      width: 28px;
-      transform: translateX(-50%);
-      background: linear-gradient(
-        to right,
-        transparent 0%,
-        rgba(59, 40, 30, 0.12) 25%,
-        rgba(36, 23, 16, 0.38) 50%,
-        rgba(59, 40, 30, 0.12) 75%,
-        transparent 100%
-      );
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    main .grid:has(textarea) > div:first-child {
-      background: linear-gradient(to right, #F8F2E4 88%, #E8DCC6 100%) !important;
+    div[class*="grid-cols-2"] > div:first-child,
+    div[class*="md:grid-cols-2"] > div:first-child,
+    div[class*="lg:grid-cols-2"] > div:first-child {
+      background: linear-gradient(to right, #FCF8F0 90%, #E7DBC6 100%) !important;
       border-right: 1px solid rgba(59, 40, 30, 0.25) !important;
-      padding: 2.5rem 2.75rem 2.5rem 2.25rem !important;
+      border-radius: 8px 0 0 8px !important;
     }
-
-    main .grid:has(textarea) > div:nth-child(2) {
-      background: linear-gradient(to left, #F8F2E4 88%, #E8DCC6 100%) !important;
-      padding: 2.5rem 2.25rem 2.5rem 2.75rem !important;
+    div[class*="grid-cols-2"] > div:nth-child(2),
+    div[class*="md:grid-cols-2"] > div:nth-child(2),
+    div[class*="lg:grid-cols-2"] > div:nth-child(2) {
+      background: linear-gradient(to left, #FCF8F0 90%, #E7DBC6 100%) !important;
+      border-radius: 0 8px 8px 0 !important;
     }
   }
 
-  /* صندوق السيناريو وملاحظات الدراسة داخل الصفحة اليسرى */
-  main .grid:has(textarea) > div:first-child > div:first-of-type {
-    background: var(--paper-card) !important;
-    border: 1px dashed rgba(59, 40, 30, 0.35) !important;
-    box-shadow: inset 0 2px 8px rgba(59, 40, 30, 0.06) !important;
-    padding: 1.25rem !important;
-    position: relative;
+  /* 4. بطاقات خيارات الإجابة A, B, C, D */
+  button[class*="w-full"] {
+    background: #F3EAD8 !important;
+    border: 1px solid rgba(59, 40, 30, 0.22) !important;
+    border-left: 5px solid #6E7F68 !important;
+    margin-bottom: 8px !important;
   }
 
-  main .grid:has(textarea) textarea {
-    background: #FBF7EE !important;
-    border: 1px dashed rgba(59, 40, 30, 0.4) !important;
-    box-shadow: inset 0 1px 4px rgba(0,0,0,0.05) !important;
-  }
-
-  /* بطاقات الخيارات (A, B, C, D) على شكل بطاقات مهام Field Journal */
-  main .grid:has(textarea) button.w-full {
-    background: var(--paper-card) !important;
-    border: 1px solid rgba(59, 40, 30, 0.28) !important;
-    border-left: 6px solid var(--sage-ribbon) !important;
-    border-radius: 6px !important;
-    padding: 14px 18px !important;
-    box-shadow: 0 2px 6px rgba(59, 40, 30, 0.07) !important;
-    margin-bottom: 10px !important;
-  }
-
-  main .grid:has(textarea) button.w-full:hover {
-    background: var(--paper-hover) !important;
-    border-left-color: var(--leather-dark) !important;
-    transform: translateX(3px);
+  button[class*="w-full"]:hover {
+    background: #E9DEC7 !important;
+    border-left-color: #3B281E !important;
   }
 
   /* تأثيرات الإجابة الصحيحة والخاطئة */
@@ -158,10 +100,8 @@
   .fx-no { background: radial-gradient(ellipse at 50% 35%, rgba(153,27,27,.25), transparent 70%); animation: cP 1.2s ease 2; }
   @keyframes gIn { from { opacity: 0; } to { opacity: 1; } }
   @keyframes cP { 0%, 100% { opacity: .15; } 50% { opacity: 1; } }
-  :focus-visible { outline: 3px solid #5C4636; outline-offset: 2px; }
-  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
-  .pop { animation: pop .3s ease; }
-  @keyframes pop { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .pop { animation: pop .25s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 </style>
 </head>
 <body>
