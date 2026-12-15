@@ -369,12 +369,22 @@ const Card=({className='',children})=>h`<div className=${'bg-[#EFE6D5]/50 border
 const Pill=({b})=>h`<span className=${'rounded-full px-3 py-0.5 text-xs font-semibold whitespace-nowrap '+b[1]}>${b[0]}</span>`;
 const Dot=({t='',bg,s=44})=>h`<span className="grid place-items-center rounded-full shrink-0 font-bold text-[#2C1E16]" style=${{width:s,height:s,background:bg}}>${t}</span>`;
 const SKN='#FCE5D6',LNK='#5a4538',DK='#2a1c16';
-const CH={rida:/rida/i,mariam:/mariam|maryam/i,ahmad:/ahmad|ahmed|othman/i,marwa:/marwa/i,hanin:/hanin/i,msul:/mohamm?[ae]d.*sul[ae]im|sul[ae]im.*mohamm?[ae]d/i,hiba:/hiba/i,shaima:/shaim[a]*\s+al[\s-]*salam|salama/i};
-const charOf=n=>{const t=n||'';for(const k in CH)if(CH[k].test(t))return k;return null};
+/* Name -> portrait. Matches name tokens case-insensitively, tolerant of spelling variants; unknown names return null (initial-letter badge). */
+const NM=n=>(n||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z]+/g,' ').split(' ').filter(Boolean);
+const MOH=/^m[ou]h[ae]mm?[ae]d$/,SULY=/^(al)?(sul(ei|ai|ay|e|a)?i?m[ae]n|sl[ae]im[ae]n)$/,RIDA=/^r[ie]dh?a$/,OMAR=/^(al)?omar$/;
+const CHR=[
+ ['msul',MOH,[SULY],1],['rida',MOH,[RIDA,OMAR],1],
+ ['ahmad',/^ahm[ae]d$/,[/^[ou][ts]h?m[ae]ne?$/],1],
+ ['mariam',/^m[ae]r[iy]e?a?m$/,[/^(al)?z[ae]?n[ae]?[iy]?[kq]a?h?$/]],
+ ['marwa',/^marw[ae]h?$/,[/^(al)?kh?[aeou]d[aeou]?r$/]],
+ ['hiba',/^h[ie]b[ae]h?$/,[/^(al)?h[ou]ss?[aeiy]*n$/]],
+ ['shaima',/^sh[aei]*y?m[ae]+h?$/,[/^(al)?sal[aei]*m[ae]?h?$/]],
+ ['hanin',/^han[iy]n$/,[SULY]]];
+const charOf=n=>{const t=NM(n);for(const [k,f,sn,male] of CHR){const i=t.findIndex(x=>f.test(x));if(i<0)continue;const r=t.filter((_,j)=>j!==i);if((!r.length&&!male)||sn.some(q=>r.some(x=>q.test(x))||(r.length>1&&q.test(r.join('')))))return k}return null};
 const st=(f,x)=>'<path d="'+x+'" fill="'+f+'" stroke="'+LNK+'" stroke-width="1.6" stroke-linejoin="round"/>';
 const SH='M10 120L14 98C20 90 32 88 44 88H56C68 88 80 90 86 98L90 120Z';
 const PORT={
- rida:{b:st('#D9CDB0','M22 64C16 38 30 18 52 18C74 18 84 38 78 64L76 78L66 68L34 68L24 78Z'),o:st('#C8A98B',SH)+'<path d="M50 98L40 92V104Z M50 98L60 92V104Z" fill="#9C6B3C"/><circle cx="50" cy="98" r="3" fill="#7C522C"/>',f:st('#D9CDB0','M26 54C34 34 52 30 60 36C66 40 72 44 74 52C66 46 58 44 52 46C44 38 32 42 26 54Z')},
+ rida:{b:st('#3A2A20','M24 60C20 36 34 20 52 20C70 20 82 36 76 60C72 50 66 44 52 44C36 44 28 50 24 60Z'),o:st('#6B7F6B',SH)+st('#F4EEE4','M42 88L50 100L58 88Z')+'<path d="M38 90C42 100 58 100 62 90" fill="none" stroke="'+LNK+'" stroke-width="1.6"/><path d="M14 110H86" stroke="#F4EEE4" stroke-width="3"/>',f:st('#3A2A20','M26 54C30 34 50 26 66 32C74 36 78 44 74 54C70 44 62 40 52 40C42 42 32 46 26 54Z')+'<circle cx="40" cy="61" r="7" fill="none" stroke="'+DK+'" stroke-width="1.5"/><circle cx="60" cy="61" r="7" fill="none" stroke="'+DK+'" stroke-width="1.5"/><path d="M47 61H53" stroke="'+DK+'" stroke-width="1.5"/>'},
  mariam:{b:st('#8B5A3C','M20 70C14 40 28 16 52 16C76 16 88 40 80 70C86 82 84 90 78 92L70 78H30L22 92C16 90 14 82 20 70Z'),o:st('#B9A08A',SH)+st('#F4EEE4','M38 88L50 104L62 88L56 120H44Z')+st('#6B3B2A','M47 98H53L55 120H45Z'),f:st('#8B5A3C','M26 54C32 30 60 24 74 54C64 40 44 38 26 54Z')},
  ahmad:{b:st('#231A17','M23 58C20 34 34 20 52 20C70 20 82 34 77 58C72 48 66 42 50 42C34 42 28 48 23 58Z'),o:st('#EFE7D8',SH)+'<path d="M44 88L50 100L56 88" fill="none" stroke="'+LNK+'" stroke-width="1.6"/><circle cx="50" cy="106" r="1.6" fill="'+DK+'"/><circle cx="50" cy="114" r="1.6" fill="'+DK+'"/>',f:st('#231A17','M26 54C34 30 66 30 74 54C66 40 36 40 26 54Z')+'<circle cx="70" cy="64" r="1.3" fill="#3a2a22"/>'},
  marwa:{b:st('#1E1618','M20 64C16 34 30 16 52 16C74 16 86 34 80 64L84 108H16Z'),o:st('#F6F1EA',SH)+st('#CDBBA3','M30 92L50 118L70 92L74 120H26Z'),f:st('#1E1618','M26 56V42C34 30 66 30 74 42V56C66 48 34 48 26 56Z'),w:1},
